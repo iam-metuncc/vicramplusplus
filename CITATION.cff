@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: >-
+  A Tool for Predicting Perceived Visual Complexity of Web
+  Pages
+message: 'If you use this software, please cite an original paper.'
+type: software
+authors:
+  - given-names: Atakan
+    family-names: Gündeğer
+    affiliation: >-
+      Middle East Technical University Northern Cyprus
+      Campus
+  - given-names: Sukru
+    family-names: Eraslan
+    affiliation: >-
+      Middle East Technical University Northern Cyprus
+      Campus
+    orcid: 'https://orcid.org/0000-0002-9277-8375'
+  - given-names: Zeycan
+    family-names: Demirdağ
+    affiliation: >-
+      Middle East Technical University Northern Cyprus
+      Campus
+  - given-names: Yeliz
+    family-names: Yesilada
+    affiliation: >-
+      Middle East Technical University Northern Cyprus
+      Campus
+    orcid: 'https://orcid.org/0000-0001-8501-0205'
+  - given-names: Simon
+    family-names: Harper
+    affiliation: The University of Manchester
+    orcid: 'https://orcid.org/0000-0001-9301-5049'
+abstract: >-
+  This repository includes the source code of the tool
+  developed to predict the perceived visual complexity of
+  web pages. It also includes the data used for training a
+  prediction model.
+keywords:
+  - visual complexity
+  - linear regression
+  - web pages
+  - automated tool
+license: CC-BY-NC-ND-4.0
+version: 1.0.0

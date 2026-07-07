@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCS Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      /*background-color: #f4f4f4;*/
+      background: linear-gradient(to bottom right, #33ccff 0%, #cc66ff 100%);
+    }
+
+    h1 {
+      color:white;
+      font-size: 4em;
+    }
+
+    p{
+      color:white;
+      font-size: 2em;
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .input-field {
+      padding: 10px;
+      width: 300px;
+      border: 2px solid #ffffff;
+      border-radius: 25px;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .calculate-btn {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .calculate-btn:hover {
+      background-color: #21e753;
+    }
+
+    .loading-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+    }
+
+    .loading-box {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .loading-text {
+      color: #333;
+      font-size: 24px;
+    }
+
+    .error-message {
+      background-color: red;
+      color: white;
+      font-size: 30px;
+      margin-bottom: 20px;
+      border-radius: 25px;
+      padding: 15px 15px 15px 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VCS Calculator</h1>
+    <p>Welcome to VCS calculator. This webpage allows you to calculate the visual complexity of a webpage that you want.</p>
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+    <form id="urlForm" action="/calculate" method="post">
+      <input type="text" name="url" class="input-field" placeholder="Enter URL">
+      <button type="submit" class="calculate-btn" id="calculateBtn">Calculate</button>
+    </form>
+  </div>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-box">
+      <div class="loading-text">Calculating...</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+      document.getElementById('loadingScreen').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
